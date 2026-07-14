@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="header-bar">
+    <text class="page-title">猫友社区</text>
+    <button class="add-btn" bindtap="toggleModal">+</button>
+  </view>
+
+  <view class="banner">
+    <view>
+      <text class="banner-tag">社区活动</text>
+      <text class="banner-title">#最萌睡姿</text>
+      <text class="banner-desc">晒出猫咪最萌的睡相</text>
+    </view>
+    <text class="banner-icon">😴</text>
+  </view>
+
+  <view wx:for="{{posts}}" wx:key="id" class="post-card">
+    <view class="post-meta">
+      <text>{{item.author}}</text>
+    </view>
+    <text class="post-title">{{item.title}}</text>
+    <text class="post-content">{{item.content}}</text>
+    <button class="post-like" bindtap="like" data-id="{{item.id}}">❤️ {{item.likes_count}}</button>
+  </view>
+
+  <!-- 优化后的弹窗 -->
+  <view wx:if="{{show}}" class="modal" bindtap="toggleModal">
+    <view class="modal-body" catchtap>
+      <text class="modal-title">✍️ 发布新帖</text>
+      <input placeholder="请输入标题" value="{{form.title}}" bindinput="inputTitle" />
+      <textarea placeholder="分享你的养猫心得..." value="{{form.content}}" bindinput="inputContent" />
+      <view class="modal-btns">
+        <button bindtap="toggleModal">取消</button>
+        <button class="btn-primary" bindtap="submit">立即发布</button>
+      </view>
+    </view>
+  </view>
+</view>

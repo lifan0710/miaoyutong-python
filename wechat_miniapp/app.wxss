@@ -1,0 +1,9 @@
+page {
+  background: #FFFDF5;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  color: #333;
+  font-size: 30rpx;
+  line-height: 1.6;
+  --orange: #FF9800;
+  --orange-light: #FFF3E0;
+}

@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/analysis/index",
+    "pages/audio/index",
+    "pages/community/index",
+    "pages/profile/index",
+    "pages/test/index",
+    "pages/game/index",
+    "pages/login/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FF9800",
+    "navigationBarTitleText": " ",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFFDF5"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#FF9800",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/analysis/index", "text": "分析" },
+      { "pagePath": "pages/audio/index", "text": "猫语" },
+      { "pagePath": "pages/community/index", "text": "社区" },
+      { "pagePath": "pages/profile/index", "text": "档案" }
+    ]
+  }
+}

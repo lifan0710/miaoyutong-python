@@ -1,0 +1,79 @@
+<view class="page">
+  <view class="header">
+    <text class="title">互动游戏 🎮</text>
+    <text class="sub">和猫咪一起玩耍，增进感情！</text>
+  </view>
+
+  <!-- 激光逗猫 -->
+  <view class="card">
+    <view class="game-hd">
+      <view class="game-title">
+        <text class="dot-icon">🔴</text>
+        <view>
+          <text class="game-name">激光逗猫</text>
+          <text class="game-desc">把手机放在地上，让猫咪追红点！</text>
+        </view>
+      </view>
+      <view class="game-meta">
+        <text class="meta-label">得分</text>
+        <text class="score">{{laser.score}}</text>
+        <text class="meta-label">时间</text>
+        <text class="time">{{laser.timeLeft}}s</text>
+      </view>
+    </view>
+
+    <view class="laser-box">
+      <view wx:if="{{laser.phase === 'idle'}}" class="overlay">
+        <button class="btn btn-red" bindtap="startLaser">▶ 开始游戏</button>
+      </view>
+      <view wx:elif="{{laser.phase === 'over'}}" class="overlay">
+        <text class="over-title">🎉 游戏结束！</text>
+        <text class="over-desc">猫咪抓到了 {{laser.score}} 个红点</text>
+        <button class="btn btn-red" bindtap="startLaser">再来一局</button>
+      </view>
+      <view
+        wx:else
+        class="laser-dot"
+        style="left: {{laser.x}}rpx; top: {{laser.y}}rpx;"
+        catchtap="catchDot"
+      />
+    </view>
+  </view>
+
+  <!-- 反应测试 -->
+  <view class="card">
+    <view class="game-title">
+      <text class="fish-icon">🐟</text>
+      <view>
+        <text class="game-name">猫咪反应测试</text>
+        <text class="game-desc">看到小鱼出现就点击！测测你的猫咪反应力</text>
+      </view>
+    </view>
+
+    <view class="react-box" bindtap="handleReactClick">
+      <view wx:if="{{react.phase === 'idle' || react.phase === 'early'}}" class="react-center">
+        <text wx:if="{{react.phase === 'early'}}" class="early">太早了！再试一次~</text>
+        <button class="btn btn-blue" catchtap="startReact">🐾 开始测试</button>
+      </view>
+      <view wx:elif="{{react.phase === 'done'}}" class="react-center">
+        <text class="react-emoji">{{react.emoji}}</text>
+        <text class="react-ms">{{react.ms}}ms</text>
+        <text class="react-text">{{react.text}}</text>
+        <button class="btn btn-blue" catchtap="startReact">再测一次</button>
+      </view>
+      <view wx:elif="{{react.phase === 'ready'}}" class="fish-here">🐟 点我！</view>
+      <view wx:else class="react-wait">等待小鱼出现…</view>
+    </view>
+  </view>
+
+  <!-- 互动贴士 -->
+  <view class="tips">
+    <text class="tips-title">🐾 互动贴士</text>
+    <view class="tips-list">
+      <text class="tips-item">• 每次游戏时间控制在10-15分钟</text>
+      <text class="tips-item">• 观察猫咪精力，疲惫时及时停止</text>
+      <text class="tips-item">• 游戏后给予零食奖励，建立正反馈</text>
+      <text class="tips-item">• 把手机放在地上，让猫咪追逐屏幕上的红点</text>
+    </view>
+  </view>
+</view>

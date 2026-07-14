@@ -1,0 +1,39 @@
+<view class="page">
+  <text class="page-title">性格测试</text>
+  <text class="page-sub">8道题发现猫咪真实性格 🧠</text>
+
+  <!-- 输入名字 -->
+  <view wx:if="{{step==='input'}}" class="card">
+    <text class="card-icon">🐱</text>
+    <text class="card-title">猫咪性格测试</text>
+    <text class="card-desc">通过8道日常行为问题，深度分析你家猫咪的性格类型，获取专属喂养建议。</text>
+    <input placeholder="输入猫咪的名字" value="{{catName}}" bindinput="inputName" />
+    <button class="btn" bindtap="start" disabled="{{!catName}}">开始测试</button>
+  </view>
+
+  <!-- 答题 -->
+  <view wx:if="{{step==='quiz'}}" class="card">
+    <view class="bar"><view class="bar-fill" style="width:{{(idx+1)/questions.length*100}}%"></view></view>
+    <text class="num">问题 {{idx+1}} / {{questions.length}}</text>
+    <text class="q">{{cur.question_text}}</text>
+    <button wx:for="{{cur.options}}" wx:key="id" class="opt {{answers[cur.id]===item.id?'sel':''}}" bindtap="select" data-id="{{item.id}}">{{item.option_text}}</button>
+    <view class="nav">
+      <button wx:if="{{idx>0}}" bindtap="prev">上一题</button>
+      <button wx:if="{{idx<questions.length-1}}" class="ok" bindtap="next" disabled="{{!answers[cur.id]}}">下一题</button>
+      <button wx:else class="ok" bindtap="submit" disabled="{{!answers[cur.id]}}">查看结果</button>
+    </view>
+  </view>
+
+  <!-- 结果 -->
+  <view wx:if="{{step==='result'}}" class="card">
+    <text class="card-icon">🎉</text>
+    <text class="card-title">{{catName}} 的性格类型</text>
+    <text class="type">{{result.personality_name}}</text>
+    <text class="card-desc">{{result.description}}</text>
+    <view class="advice">
+      <text class="at">💡 喂养建议</text>
+      <text class="ap">{{result.advice}}</text>
+    </view>
+    <button class="btn" bindtap="reset">重新测试</button>
+  </view>
+</view>

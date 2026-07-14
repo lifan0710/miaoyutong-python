@@ -1,0 +1,71 @@
+.page { padding: 0 36rpx 160rpx; }
+
+/* 导航栏 */
+.navbar {
+  padding: 40rpx 0 32rpx;
+  text-align: center;
+}
+.nav-title {
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #FF9800;
+  display: block;
+  line-height: 1.2;
+}
+.nav-sub {
+  font-size: 24rpx;
+  color: #ccc;
+  letter-spacing: 8rpx;
+  display: block;
+  margin-top: 8rpx;
+}
+
+/* 欢迎 */
+.hero { text-align: center; padding: 0 0 44rpx; }
+.hero-icon { font-size: 120rpx; display: block; margin-bottom: 16rpx; }
+.hero-text { font-size: 32rpx; color: #666; }
+
+/* 功能卡片 2x2 */
+.grid { display: flex; flex-wrap: wrap; margin-bottom: 36rpx; }
+.card {
+  width: 327rpx;
+  border-radius: 32rpx;
+  padding: 32rpx 28rpx 28rpx;
+  margin-right: 24rpx;
+  margin-bottom: 24rpx;
+  color: #fff;
+  box-shadow: 0 10rpx 36rpx rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 240rpx;
+  box-sizing: border-box;
+}
+.card:nth-child(2n) { margin-right: 0; }
+.c-yellow { background: linear-gradient(160deg, #FFD54F, #F9A825); }
+.c-game   { background: linear-gradient(160deg, #F48FB1, #E91E63); }
+.c-purple { background: linear-gradient(160deg, #CE93D8, #8E24AA); }
+.c-teal   { background: linear-gradient(160deg, #80CBC4, #00897B); }
+.c-blue   { background: linear-gradient(160deg, #64B5F6, #1976D2); }
+.c-pink   { background: linear-gradient(160deg, #F48FB1, #D81B60); }
+
+.card-top { display: flex; align-items: center; gap: 16rpx; margin-bottom: 24rpx; }
+.card-icon { font-size: 56rpx; }
+.card-title { font-size: 34rpx; font-weight: 700; }
+.card-desc { font-size: 26rpx; opacity: 0.95; display: block; margin-top: auto; }
+.card-tag {
+  position: absolute; top: 20rpx; right: 16rpx;
+  background: rgba(255,255,255,0.35);
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+/* 知识卡片 */
+.tip { background: #fff; border-radius: 28rpx; padding: 36rpx; box-shadow: 0 6rpx 24rpx rgba(0,0,0,0.06); }
+.tip-header { display: flex; align-items: center; gap: 14rpx; margin-bottom: 18rpx; }
+.tip-icon { font-size: 38rpx; }
+.tip-title { font-size: 32rpx; font-weight: 700; color: #FF9800; }
+.tip-text { font-size: 28rpx; color: #666; line-height: 1.8; }

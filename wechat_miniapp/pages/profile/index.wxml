@@ -1,0 +1,132 @@
+<view class="page">
+  <view class="header-bar">
+    <text class="page-title">猫咪档案</text>
+    <text wx:if="{{isLogin}}" class="user-badge" bindtap="logout">👤 {{user.nickname || user.phone}} ✕</text>
+    <text wx:else class="login-link" bindtap="goLogin">登录</text>
+  </view>
+  <text class="page-sub">记录猫咪信息，生成专属档案 🐱</text>
+
+  <!-- 已登录：我的档案 -->
+  <view wx:if="{{isLogin}}">
+    <text wx:if="{{profiles.length>0}}" class="section-title">我的猫咪</text>
+    <view wx:for="{{profiles}}" wx:key="id">
+      <view wx:if="{{item.user===user.id}}" class="profile-card owned">
+        <image wx:if="{{item.avatar_url}}" class="avatar avatar-img" src="{{item.avatar_url}}" mode="aspectFill" />
+        <view wx:else class="avatar">🐱</view>
+        <view class="profile-info">
+          <text class="profile-name">{{item.name}} <text class="tag-mine">我的</text></text>
+          <text class="profile-detail">{{item.breed_name||'品种未知'}} · {{item.color_name||'毛色未知'}} · {{item.age||0}}岁 · {{item.gender==='male'?'公':(item.gender==='female'?'母':'未知')}}</text>
+        </view>
+        <text class="unbind-btn" bindtap="unbindProfile" data-id="{{item.id}}">解除</text>
+      </view>
+    </view>
+    <button class="add-profile" bindtap="toggleForm">+ 添加猫咪档案</button>
+
+    <!-- 可绑定的其他档案 -->
+    <text wx:if="{{profiles.length>0}}" class="section-title" style="margin-top: 16rpx;">可绑定的猫咪</text>
+    <view wx:for="{{profiles}}" wx:key="id">
+      <view wx:if="{{!item.user}}" class="profile-card">
+        <image wx:if="{{item.avatar_url}}" class="avatar avatar-img" src="{{item.avatar_url}}" mode="aspectFill" />
+        <view wx:else class="avatar">🐱</view>
+        <view class="profile-info">
+          <text class="profile-name">{{item.name}}</text>
+          <text class="profile-detail">{{item.breed_name||'品种未知'}} · {{item.color_name||'毛色未知'}} · {{item.age||0}}岁 · {{item.gender==='male'?'公':(item.gender==='female'?'母':'未知')}}</text>
+        </view>
+        <text class="bind-btn" bindtap="bindProfile" data-id="{{item.id}}">绑定</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未登录 -->
+  <view wx:if="{{!isLogin}}">
+    <view wx:if="{{profiles.length===0}}" class="empty-state">
+      <text class="empty-icon">🐱</text>
+      <text class="empty-text">还没有猫咪档案，快来创建吧</text>
+    </view>
+    <view wx:for="{{profiles}}" wx:key="id" class="profile-card">
+      <image wx:if="{{item.avatar_url}}" class="avatar avatar-img" src="{{item.avatar_url}}" mode="aspectFill" />
+      <view wx:else class="avatar">🐱</view>
+      <view class="profile-info">
+        <text class="profile-name">{{item.name}}</text>
+        <text class="profile-detail">{{item.breed_name||'品种未知'}} · {{item.color_name||'毛色未知'}} · {{item.age||0}}岁 · {{item.gender==='male'?'公':(item.gender==='female'?'母':'未知')}}</text>
+      </view>
+    </view>
+    <button class="add-profile" bindtap="goLogin">登录后可创建档案</button>
+  </view>
+
+  <view class="test-entry" bindtap="goTest">
+    <text class="test-icon">🧠</text>
+    <view>
+      <text class="test-entry-title">猫咪性格测试</text>
+      <text class="test-entry-desc">8道题测出猫咪真实性格</text>
+    </view>
+  </view>
+
+  <!-- 弹窗 -->
+  <view wx:if="{{showForm}}" class="modal" bindtap="toggleForm">
+    <view class="modal-body" catchtap>
+      <view class="modal-header">
+        <text class="modal-title">添加新猫咪 🐱</text>
+        <text class="modal-close" bindtap="toggleForm">✕</text>
+      </view>
+
+      <!-- 头像上传 -->
+      <view class="avatar-upload" bindtap="chooseAvatar">
+        <image wx:if="{{avatarTempPath || form.avatar}}" class="avatar-preview" src="{{avatarTempPath || form.avatar}}" mode="aspectFill" />
+        <view wx:else class="avatar-placeholder">
+          <text class="camera-icon">📷</text>
+          <text class="upload-text">点击上传猫咪头像</text>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="form-item">
+          <text class="label">猫咪名字 *</text>
+          <input placeholder="如：咪咪" value="{{form.name}}" data-field="name" bindinput="input" />
+        </view>
+        <view class="form-item">
+          <text class="label">品种</text>
+          <picker mode="selector" range="{{breeds}}" range-key="name" value="{{breedIndex}}" bindchange="onBreedChange">
+            <view class="picker-cell">{{selectedBreedName || '选择品种'}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="form-item">
+          <text class="label">性别</text>
+          <picker mode="selector" range="{{genders}}" value="{{genderIndex}}" bindchange="onGenderChange">
+            <view class="picker-cell">{{selectedGender || '未知'}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="label">生日</text>
+          <picker mode="date" value="{{form.birthday}}" bindchange="onBirthdayChange">
+            <view class="picker-cell">{{form.birthday || '年/月/日'}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="form-item">
+          <text class="label">体重 (kg)</text>
+          <input type="digit" placeholder="4.5" value="{{form.weight}}" data-field="weight" bindinput="input" />
+        </view>
+        <view class="form-item">
+          <text class="label">饮食偏好</text>
+          <input placeholder="如：爱吃鸡肉罐头" value="{{form.dietary_preference}}" data-field="dietary_preference" bindinput="input" />
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">备注</text>
+        <textarea placeholder="特殊情况或习惯..." value="{{form.notes}}" data-field="notes" bindinput="input" />
+      </view>
+
+      <view class="btn-row">
+        <button class="cancel-btn" bindtap="toggleForm">取消</button>
+        <button class="confirm-btn" bindtap="save">添加猫咪</button>
+      </view>
+    </view>
+  </view>
+</view>

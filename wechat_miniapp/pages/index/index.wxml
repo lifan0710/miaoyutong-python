@@ -1,0 +1,69 @@
+<view class="page">
+  <!-- 自定义大导航栏 -->
+  <view class="navbar">
+    <text class="nav-title">喵语通</text>
+    <text class="nav-sub">MEOW TRANSLATOR</text>
+  </view>
+
+  <!-- 欢迎区域 -->
+  <view class="hero">
+    <text class="hero-icon">🐱</text>
+    <text class="hero-text">喵星翻译官为您服务 ✨</text>
+  </view>
+
+  <!-- 功能卡片 -->
+  <view class="grid">
+    <view class="card c-yellow" bindtap="goAudio">
+      <view class="card-top">
+        <text class="card-icon">🔊</text>
+        <text class="card-title">猫语音频</text>
+      </view>
+      <text class="card-desc">8种猫咪叫声</text>
+      <text class="card-tag">热门</text>
+    </view>
+    <view class="card c-game" bindtap="goGame">
+      <view class="card-top">
+        <text class="card-icon">🎮</text>
+        <text class="card-title">互动游戏</text>
+      </view>
+      <text class="card-desc">激光逗猫、反应测试</text>
+    </view>
+    <view class="card c-purple" bindtap="goTest">
+      <view class="card-top">
+        <text class="card-icon">🧠</text>
+        <text class="card-title">性格测试</text>
+      </view>
+      <text class="card-desc">测出真实性格</text>
+    </view>
+    <view class="card c-teal" bindtap="goProfile">
+      <view class="card-top">
+        <text class="card-icon">🐱</text>
+        <text class="card-title">猫咪档案</text>
+      </view>
+      <text class="card-desc">记录猫咪信息</text>
+    </view>
+    <view class="card c-blue" bindtap="goAnalysis">
+      <view class="card-top">
+        <text class="card-icon">🎙️</text>
+        <text class="card-title">猫语分析仪</text>
+      </view>
+      <text class="card-desc">AI 解读猫咪情绪</text>
+    </view>
+    <view class="card c-pink" bindtap="goCommunity">
+      <view class="card-top">
+        <text class="card-icon">👥</text>
+        <text class="card-title">猫友社区</text>
+      </view>
+      <text class="card-desc">交流养猫经验</text>
+    </view>
+  </view>
+
+  <!-- 知识卡片 -->
+  <view class="tip">
+    <view class="tip-header">
+      <text class="tip-icon">💡</text>
+      <text class="tip-title">你知道吗？</text>
+    </view>
+    <text class="tip-text">猫咪之间很少用叫声交流，"喵"其实是猫咪专门为人类发明的语言！它们通过不同的叫声频率和节奏来传达饥饿、开心、不满等情绪。</text>
+  </view>
+</view>

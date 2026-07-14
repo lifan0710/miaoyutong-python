@@ -1,0 +1,36 @@
+<view class="page">
+  <text class="page-title">猫语分析仪</text>
+  <text class="page-sub">录下猫咪叫声，AI 实时解读情绪</text>
+
+  <view class="recorder-card">
+    <view class="wave-area">
+      <text class="wave-text">{{recording ? '🎙️ 正在录音中...' : loading ? '🔍 AI 分析中...' : '声波图将在录音时显示'}}</text>
+    </view>
+    <button class="record-btn {{recording?'recording':''}}" bindtap="analyze" disabled="{{loading}}">
+      <text wx:if="{{recording}}" style="font-size:40rpx">⏹</text>
+      <text wx:else style="font-size:48rpx">🎤</text>
+      <text>{{recording?'停止':'按下录音'}}</text>
+    </button>
+    <text class="record-hint">最长录制 8 秒 · 建议在安静环境中录制</text>
+  </view>
+
+  <view wx:if="{{result}}" class="result-card">
+    <view class="result-header">
+      <text class="result-emoji">{{result.emoji}}</text>
+      <text class="result-title">分析结果</text>
+    </view>
+    <text class="emotion-tag">{{result.emotion_display}}</text>
+    <text class="confidence">置信度 {{result.confidence*100}}%</text>
+    <text class="analysis-text">{{result.description}}</text>
+  </view>
+
+  <view class="tips-card">
+    <text class="tips-header">📋 录音小贴士</text>
+    <view class="tips-list">
+      <text class="tips-item"><text class="tips-dot">●</text> 在安静的房间录制，减少背景噪音</text>
+      <text class="tips-item"><text class="tips-dot">●</text> 手机距离猫咪 20-50cm 效果最佳</text>
+      <text class="tips-item"><text class="tips-dot">●</text> 录制3-8秒，包含完整的叫声</text>
+      <text class="tips-item"><text class="tips-dot">●</text> 多录几次可提高分析准确率</text>
+    </view>
+  </view>
+</view>

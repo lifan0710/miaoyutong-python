@@ -1,0 +1,67 @@
+.page { padding: 28rpx 36rpx 160rpx; }
+
+.header { margin-bottom: 32rpx; }
+.title { font-size: 44rpx; font-weight: 700; display: block; }
+.sub { font-size: 28rpx; color: #999; }
+
+.card {
+  background: #fff; border-radius: 28rpx; padding: 28rpx;
+  box-shadow: 0 6rpx 24rpx rgba(0,0,0,0.06); margin-bottom: 28rpx;
+}
+.game-hd {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+.game-title { display: flex; gap: 16rpx; align-items: flex-start; }
+.game-name { font-size: 32rpx; font-weight: 700; display: block; }
+.game-desc { font-size: 24rpx; color: #999; display: block; margin-top: 4rpx; }
+.dot-icon { font-size: 40rpx; }
+.fish-icon { font-size: 40rpx; }
+.game-meta { text-align: right; }
+.meta-label { font-size: 22rpx; color: #999; display: block; }
+.score { font-size: 40rpx; color: #FF9800; font-weight: 700; }
+.time { font-size: 34rpx; color: #555; font-weight: 600; }
+
+.laser-box {
+  position: relative; width: 100%; height: 420rpx;
+  background: #1a1f2e; border-radius: 20rpx; overflow: hidden;
+}
+.overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fff; text-align: center;
+}
+.over-title { font-size: 36rpx; font-weight: 700; margin-bottom: 10rpx; }
+.over-desc { font-size: 28rpx; opacity: 0.85; margin-bottom: 24rpx; }
+.laser-dot {
+  position: absolute; width: 64rpx; height: 64rpx;
+  background: radial-gradient(circle, #ff5252 30%, #d32f2f 70%);
+  border-radius: 50%; box-shadow: 0 0 16rpx #ff5252;
+}
+
+.react-box {
+  position: relative; width: 100%; height: 360rpx;
+  background: #f8f8f8; border-radius: 20rpx;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+}
+.react-center { display: flex; flex-direction: column; align-items: center; gap: 16rpx; }
+.early { color: #e53935; font-size: 30rpx; }
+.react-wait { color: #999; font-size: 28rpx; }
+.fish-here { font-size: 72rpx; animation: pop 0.3s ease; }
+@keyframes pop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.react-emoji { font-size: 64rpx; }
+.react-ms { font-size: 48rpx; color: #9C27B0; font-weight: 700; }
+.react-text { color: #666; font-size: 28rpx; margin-bottom: 10rpx; }
+
+.btn {
+  padding: 18rpx 40rpx; border-radius: 36rpx; border: none;
+  font-size: 30rpx; color: #fff; line-height: 1.4;
+}
+.btn-red { background: #ff5252; }
+.btn-blue { background: #448aff; }
+
+.tips { background: #FFF0F5; border-radius: 24rpx; padding: 28rpx; }
+.tips-title { font-size: 30rpx; color: #E91E63; font-weight: 700; display: block; margin-bottom: 16rpx; }
+.tips-list { display: flex; flex-direction: column; gap: 10rpx; }
+.tips-item { font-size: 26rpx; color: #C2185B; }
