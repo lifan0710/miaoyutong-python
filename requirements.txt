@@ -1,5 +1,5 @@
 Django>=4.2,<5
-djangorestframework==3.17.1
+djangorestframework==3.16.1
 djangorestframework-simplejwt==4.4.0
 django-cors-headers==3.10.1
 gunicorn>=21.0
